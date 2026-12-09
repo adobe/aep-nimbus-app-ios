@@ -65,6 +65,8 @@
 		94985088301B2930006DD4BF /* Exceptions for "Nimbus" folder in "OrderActivityWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Core/FoodDeliveryLiveActivityAttributes.swift,
+				Core/FoodDeliveryLiveActivityViews.swift,
 				Core/OrderActivityAttributes.swift,
 			);
 			target = 94985069301B2728006DD4BF /* OrderActivityWidgetExtension */;

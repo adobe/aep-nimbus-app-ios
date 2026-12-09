@@ -53,6 +53,7 @@ final class AppEnvironment {
     let personalization: PersonalizationService
     let messaging: MessagingService
     let liveActivity: LiveActivityService
+    let foodDelivery: FoodDeliveryActivityService
     let diagnostics: DiagnosticsService
 
     init(
@@ -62,6 +63,7 @@ final class AppEnvironment {
         personalization: PersonalizationService,
         messaging: MessagingService,
         liveActivity: LiveActivityService,
+        foodDelivery: FoodDeliveryActivityService,
         diagnostics: DiagnosticsService
     ) {
         self.analytics = analytics
@@ -70,6 +72,7 @@ final class AppEnvironment {
         self.personalization = personalization
         self.messaging = messaging
         self.liveActivity = liveActivity
+        self.foodDelivery = foodDelivery
         self.diagnostics = diagnostics
     }
 
@@ -177,6 +180,7 @@ extension AppEnvironment {
             personalization: AEPOptimizeService(),
             messaging: AEPMessagingService(),
             liveActivity: LiveActivityManager(),
+            foodDelivery: FoodDeliveryActivityManager(),
             diagnostics: AEPDiagnosticsService()
         )
     }

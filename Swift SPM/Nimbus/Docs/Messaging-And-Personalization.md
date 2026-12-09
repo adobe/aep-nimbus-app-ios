@@ -90,6 +90,23 @@ A Live Activity has two update paths:
 
 `registerLiveActivities` lets the SDK collect **push-to-start** and **update** tokens so AJO can both start and drive activities.
 
+### Journey-driven food delivery
+
+`FoodDeliveryLiveActivityAttributes` is started and driven by an AJO journey's Live Activity nodes (push-to-start, then update / end), so its payload is the contract with the journey:
+
+```json
+"attributes-type": "FoodDeliveryLiveActivityAttributes",
+"attributes": { "liveActivityData": { "liveActivityID": "<id>" }, "restaurantName": "Pizza Hut", "orderNumber": "4821" },
+"content-state": { "orderStatus": "Preparing", "currentStatus": "Delayed", "eta": 1796402520 }
+```
+
+- `orderStatus`: `Ordered` → `Order Accepted` → `Preparing` → `On the Way` → `Delivered` (case and separators are ignored; an unknown value is shown as sent).
+- `currentStatus` (optional): `Arriving Early`, `On time`, `Delayed`.
+- `eta` (optional): epoch seconds give a live countdown and the arrival time; epoch milliseconds, ISO-8601, minutes or free text also work.
+- `attributes` are sent on start only; `orderNumber` may be a string or a number.
+
+iOS silently drops an `attributes` / `content-state` it cannot decode, so decoding is tolerant and extra keys are ignored. Rehearse without AJO from **Profile → Developer → Food Delivery Live Activity**: start locally with a chosen Live Activity ID, then step through the states.
+
 ## Inbox: cross-surface grouping
 
 An inbox is a **grouping channel**, not just another surface. A marketer can group content cards **authored under different surfaces** (`home`, `shop_all`, …) into one inbox, and querying the **inbox surface alone** returns the whole grouped set. If you need an item's original surface, read it from `PropositionItem.proposition.scopeDetails` — the flat item array doesn't carry it.
@@ -118,4 +135,5 @@ All Messaging/Optimize calls live behind `MessagingService` / `PersonalizationSe
 - **Optimize** — Home shows Offer Decisioning + Target results side by side, fetched via the same `fetchPropositions`.
 - **Push** — `PushManager` handles authorization + token; sandbox is set for dev builds.
 - **Live Activity** — order tracking; local advance plus an AJO-driven path (`pushType: .token`) with an in-app card kept live via a `stepUpdates` stream.
+- **Journey Live Activity** — food delivery started, updated and ended by AJO journey Live Activity nodes; see [Journey-driven food delivery](#journey-driven-food-delivery).
 - **Weak-ref retention** — the services keep parent propositions in reference-type stores so tracking stays valid; see the store types in [`AEPMessagingService`](../Nimbus/AEPIntegration/Messaging/AEPMessagingService.swift) and [`AEPOptimizeService`](../Nimbus/AEPIntegration/Optimize/AEPOptimizeService.swift).

@@ -57,7 +57,7 @@ Full flow: [Identity & Auth](Identity-And-Auth.md).
 |---|---|---|
 | `Messaging.updatePropositionsForSurfaces(_:completion:)` | Fetches propositions for the given surfaces from Edge and refreshes the local cache for those surfaces. | Called before every content card, inbox, and CBE read. |
 | `Messaging.getPropositionsForSurfaces(_:completion:)` | Reads propositions for the given surfaces from the local cache. | Called immediately after the update call above to retrieve the fetched result. |
-| `Messaging.registerLiveActivities(_:)` | Registers a Live Activity attributes type so the SDK can collect its push-to-start/update tokens and drive it from AJO. | Registers `OrderActivityAttributes` at bootstrap. |
+| `Messaging.registerLiveActivities(_:)` | Registers a Live Activity attributes type so the SDK can collect its push-to-start/update tokens and drive it from AJO. | Registers `OrderActivityAttributes` and `FoodDeliveryLiveActivityAttributes` at bootstrap. |
 | `PropositionItem.track(withEdgeEventType:)` | Sends a display/interact/dismiss interaction event for that item. | Content card, inbox, and CBE display/tap/dismiss tracking. |
 
 `PropositionItem.proposition` is a `weak` reference back to its parent `Proposition`; same retention requirement as Optimize's `Offer`/`OptimizeProposition`.
@@ -82,3 +82,5 @@ The in-app SDK Event Log (`Features/EventLog`) is a separate, local companion â€
 | `Activity<T>.activities` | Reads all currently running activities of a given attributes type. | Re-attaches to an activity still running after a relaunch, and lists all active order activities. |
 
 The order data itself is mock; the start/update/end calls against ActivityKit are real, and push-to-start/update tokens are still collected by `Messaging.registerLiveActivities` above so AJO can drive the activity server-side.
+
+The journey-driven food-delivery activity (`FoodDeliveryActivityManager`, rehearsal screen under Profile â†’ Developer) uses the same calls, plus `Activity<T>.activityUpdates` / `contentUpdates` to mirror activities that AJO starts or updates remotely; its payload contract is in [Messaging & Personalization](Messaging-And-Personalization.md#journey-driven-food-delivery).

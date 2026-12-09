@@ -12,5 +12,6 @@ import SwiftUI
 struct OrderActivityWidgetBundle: WidgetBundle {
     var body: some Widget {
         OrderActivityLiveActivity()
+        FoodDeliveryLiveActivity()
     }
 }

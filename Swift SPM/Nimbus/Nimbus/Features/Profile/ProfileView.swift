@@ -3,7 +3,8 @@
 //  Nimbus
 //
 //  Identity (mock login → real updateIdentities), Consent toggle, push
-//  controls, and Developer tools (SDK Event Log + Assurance).
+//  controls, and Developer tools (SDK Event Log, Assurance, Optimize, Food Delivery
+//  Live Activity).
 //
 
 import SwiftUI
@@ -90,6 +91,11 @@ struct ProfileView: View {
                 OptimizeOffersView()
             } label: {
                 Label("Optimize Offers", systemImage: "wand.and.stars")
+            }
+            NavigationLink {
+                FoodDeliveryDemoView()
+            } label: {
+                Label("Food Delivery Live Activity", systemImage: "takeoutbag.and.cup.and.straw.fill")
             }
             LabeledContent("App version", value: "1.0")
         }
